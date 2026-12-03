@@ -1,0 +1,15 @@
+{
+  "payload": {
+    "stream": "reference",
+    "artifact": {
+      "id": "EV-014",
+      "name": "relay-queue.ndjson",
+      "bytes": 150,
+      "sha256": "7887e1f9fb2eb9d4bec47c95d4938742283d9541c16ba7f889e351df3df2fc68"
+    },
+    "sequence": 4,
+    "head": "878518d06e67c7585850b1e4979bfa2a3a5653a07628365bcee9fca2dcc7e7cf",
+    "asOf": "2026-11-19T12:00:00Z"
+  },
+  "signature": "0K/rSrfojSpBC4edDkPHClpYB4RM4ZsMKV/0Rc4lz/U4aUeJsuxPbEipLolyTpFCNPY7rS2+qhgA7xz+a3dJCQ=="
+}

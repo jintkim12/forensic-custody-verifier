@@ -1,0 +1,69 @@
+[
+  {
+    "payload": {
+      "stream": "clock-regression",
+      "artifact": "EV-014",
+      "digest": "7887e1f9fb2eb9d4bec47c95d4938742283d9541c16ba7f889e351df3df2fc68",
+      "sequence": 1,
+      "at": "2026-11-19T09:12:00Z",
+      "action": "collect",
+      "from": null,
+      "to": "field",
+      "previous": null
+    },
+    "signatures": {
+      "receive": "EO5pJG/9YO6ddumDF+A70ud5vSyftaoLd52Nfw16lftB7boi+0m4LcfNOw2bCz8Z0DQUWyKu6IfPTBjBgxqaCQ=="
+    }
+  },
+  {
+    "payload": {
+      "stream": "clock-regression",
+      "artifact": "EV-014",
+      "digest": "7887e1f9fb2eb9d4bec47c95d4938742283d9541c16ba7f889e351df3df2fc68",
+      "sequence": 2,
+      "at": "2026-11-19T09:36:00Z",
+      "action": "transfer",
+      "from": "field",
+      "to": "bench",
+      "previous": "e30ef29b1a8f5156f9a61bfa8d462a44ef878b41a1b7d29dcf4a16e6a17ede8b"
+    },
+    "signatures": {
+      "receive": "jfgMHz5e4pTvQ8t2LOavTdR4ew7RJ23VJ82xk1BZLNZiAIeunoc0JBaYp2T5yvpEIo2do8plkVGIEyxyZMGCBw==",
+      "release": "X5LkdbmEVNN9kJcWNjvIjuv+p+vfzaQyRdIbL4mlLHeGwGY5VyfvceTTjdfUxFzj61Dfqw6ybp58eFf/P+9WBg=="
+    }
+  },
+  {
+    "payload": {
+      "stream": "clock-regression",
+      "artifact": "EV-014",
+      "digest": "7887e1f9fb2eb9d4bec47c95d4938742283d9541c16ba7f889e351df3df2fc68",
+      "sequence": 3,
+      "at": "2026-11-19T09:18:00Z",
+      "action": "transfer",
+      "from": "bench",
+      "to": "vault",
+      "previous": "fe4fd27b71131c3bdd5cc43d260ddaeee982a88939a0e9744b19869efe724889"
+    },
+    "signatures": {
+      "receive": "TiuiJSG1ujWbHv/3Sq9fcDvH7mkjmCZ3pxs1ee4kabSPoOB4HRuVi4lduTpwO8AE2A1PK6YnQEzJikhJZysQCA==",
+      "release": "du+iEAIoFs4+3FRHqmbupNkZF+CMMhQXO4IbhrfUFSAs+OVWQnOkpFAaY3mTC0MsQJp6SfkwTJwN8mup+q+6BA=="
+    }
+  },
+  {
+    "payload": {
+      "stream": "clock-regression",
+      "artifact": "EV-014",
+      "digest": "7887e1f9fb2eb9d4bec47c95d4938742283d9541c16ba7f889e351df3df2fc68",
+      "sequence": 4,
+      "at": "2026-11-19T11:24:00Z",
+      "action": "archive",
+      "from": "vault",
+      "to": "archive",
+      "previous": "6e7d1c857fef7925d9dbeaf84f7c0da1bc2d3e8b9fec0014bc5296d8e0dce1cc"
+    },
+    "signatures": {
+      "receive": "Aj3YbB7WWK84JQmVrBOmYi0R2nO1k6vZqn8YJSR2XWl7350plI/w1BSMNxvy2Mhhkjng6Yx1bblOeEQF/HRZBg==",
+      "release": "O6qf/ocLfoj9r8Ilc/9lvAVkBItO2lREZaUyiHmdrOu3gkFYH06/LWGgRh+pJlRBDlHQRu8O76wWvEEuPRv+CQ=="
+    }
+  }
+]

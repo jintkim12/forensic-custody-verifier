@@ -1,0 +1,15 @@
+{
+  "payload": {
+    "stream": "clock-regression",
+    "artifact": {
+      "id": "EV-014",
+      "name": "relay-queue.ndjson",
+      "bytes": 150,
+      "sha256": "7887e1f9fb2eb9d4bec47c95d4938742283d9541c16ba7f889e351df3df2fc68"
+    },
+    "sequence": 4,
+    "head": "853a7b64cc8a7c14e884c82b0d1fc293e1dd763ae347626937a81c38445f3df1",
+    "asOf": "2026-11-19T12:00:00Z"
+  },
+  "signature": "WJDl1HK0uUZUtJsn2r7ao3Gv5eRCNB9VDXycwFgdjk/PDLtSllNPlxGDR//h2XJQbNsmbZakx4FAJ01d511/Cg=="
+}

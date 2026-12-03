@@ -1,0 +1,64 @@
+{
+  "schema": "custody/v1",
+  "principals": [
+    {
+      "id": "field",
+      "name": "Field collector",
+      "role": "collector",
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAgvB+F/YSfxkx1ZrNwT9RY/bea4CBNh7ULXwj8DrV6mo=\n-----END PUBLIC KEY-----\n"
+    },
+    {
+      "id": "bench",
+      "name": "Forensics analyst",
+      "role": "analyst",
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAduMk2RyE9U67fKXyufRfQdzMXEOkuzvz5afHtF5PVNU=\n-----END PUBLIC KEY-----\n"
+    },
+    {
+      "id": "vault",
+      "name": "Evidence custodian",
+      "role": "custodian",
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAyE6DiC+NqpYa82dCsrN2KIiyhwnlK5+CYh9gcQRfS6o=\n-----END PUBLIC KEY-----\n"
+    },
+    {
+      "id": "archive",
+      "name": "Records archivist",
+      "role": "archivist",
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAZomeKL5asIQPophLbhI8XXJmN6F7JwWX5kvJu4cdocE=\n-----END PUBLIC KEY-----\n"
+    },
+    {
+      "id": "observer",
+      "name": "Case observer",
+      "role": "observer",
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA3YDcFy4tJiZEI8mLFLuBFUvzJ3s9UoUSQn8f5XInGJE=\n-----END PUBLIC KEY-----\n"
+    },
+    {
+      "id": "notary",
+      "name": "Checkpoint witness",
+      "role": "witness",
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAGvff9b9MxYlWbGtCcDqMp3icsQ4z9ILnupBa595tNGk=\n-----END PUBLIC KEY-----\n"
+    }
+  ],
+  "witness": "notary",
+  "transitions": [
+    [
+      "collect",
+      null,
+      "collector"
+    ],
+    [
+      "transfer",
+      "collector",
+      "analyst"
+    ],
+    [
+      "transfer",
+      "analyst",
+      "custodian"
+    ],
+    [
+      "archive",
+      "custodian",
+      "archivist"
+    ]
+  ]
+}

@@ -1,0 +1,15 @@
+name: Verify custody lab
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test tests/verifier.test.mjs
+      - run: node cli.mjs --check
+      - run: node build-ui.mjs --check

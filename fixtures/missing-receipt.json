@@ -1,0 +1,68 @@
+[
+  {
+    "payload": {
+      "stream": "reference",
+      "artifact": "EV-014",
+      "digest": "7887e1f9fb2eb9d4bec47c95d4938742283d9541c16ba7f889e351df3df2fc68",
+      "sequence": 1,
+      "at": "2026-11-19T09:12:00Z",
+      "action": "collect",
+      "from": null,
+      "to": "field",
+      "previous": null
+    },
+    "signatures": {
+      "receive": "B+LfnJ6QVDv+GY/EfOgdvqIq/xpuaaZW1xYcexcoVy24eDKD43cXXkrdJ7nq2O8W+mK6RpRIrrRhptqux1vfCA=="
+    }
+  },
+  {
+    "payload": {
+      "stream": "reference",
+      "artifact": "EV-014",
+      "digest": "7887e1f9fb2eb9d4bec47c95d4938742283d9541c16ba7f889e351df3df2fc68",
+      "sequence": 2,
+      "at": "2026-11-19T09:36:00Z",
+      "action": "transfer",
+      "from": "field",
+      "to": "bench",
+      "previous": "72f8d552c02c59fddbb16be828e7c04a305712a0ab4e903eb4281ffc3825437d"
+    },
+    "signatures": {
+      "receive": "AzZESsglJIB/BB5WwcuiKkP37fyux4zxDhGoVot5I0HDLzALKtfN+TQGinO39IeD4Nxney5A8RgD/O25wVlnCg==",
+      "release": "G2twnuS+IQpPAiP9xsmQLTUa4WARb9aZHLKHMW18KRnTxReHRbEJxabqROfdLjNXMcxSs+9v+cvkIwbARAoVBQ=="
+    }
+  },
+  {
+    "payload": {
+      "stream": "reference",
+      "artifact": "EV-014",
+      "digest": "7887e1f9fb2eb9d4bec47c95d4938742283d9541c16ba7f889e351df3df2fc68",
+      "sequence": 3,
+      "at": "2026-11-19T10:08:00Z",
+      "action": "transfer",
+      "from": "bench",
+      "to": "vault",
+      "previous": "a8b05fe481c4532dcf65656bb69cfa7045baf17b3c3b94e3cec0f9be5939a67d"
+    },
+    "signatures": {
+      "release": "KQcHwKxi1RPo9ZleS1if35k4qPtgOIuudhejjY/v6k8wm3c3ImkEsgjbzO3JqeaiMr+wt1anHYNE69QdUhHhBA=="
+    }
+  },
+  {
+    "payload": {
+      "stream": "reference",
+      "artifact": "EV-014",
+      "digest": "7887e1f9fb2eb9d4bec47c95d4938742283d9541c16ba7f889e351df3df2fc68",
+      "sequence": 4,
+      "at": "2026-11-19T11:24:00Z",
+      "action": "archive",
+      "from": "vault",
+      "to": "archive",
+      "previous": "2c7a1efdde15783722fb8017c6aa1ee30b6231c3f8249aa25d290aec7b358ad6"
+    },
+    "signatures": {
+      "receive": "ZwFNnb1GDIvvPTFW7g4u+E5vshdyiXrd+6GBRSbgFBCD6675WFYEgy74jY2VS2N1IjQItrmUcGJBb35p1Q+8CA==",
+      "release": "krOlfuocPxdGBJsU6g+Hkh0cYOClsZM2o+pUK34qbPRb0syyiej50oiZseJqPyRdnFqy4QD0lOXM42Igpo5lCg=="
+    }
+  }
+]

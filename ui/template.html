@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e5e5dc">
+  <title>Forensic Custody Verifier · Jin Tae Kim</title>
+  <meta name="description" content="Inspect synthetic evidence packages and compare file integrity with authenticated chain of custody.">
+  <meta property="og:title" content="Forensic Custody Verifier">
+  <meta property="og:description" content="Exhibit EV-014. The package contains three signed custody receipts. A separate witness recorded four.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://jintkim12.github.io/forensic-custody-verifier/preview.png">
+  <meta property="og:image:alt" content="Forensic custody case viewer showing a matching artifact and an incomplete custody history.">
+  <link rel="stylesheet" href="ui/bench.css">
+  <script id="report" type="application/json"><!--VERIFIER_REPORT--></script>
+  <script defer src="ui/bench.js"></script>
+</head>
+<body>
+  <a class="skip" href="#case-workspace">Skip to case</a>
+  <header class="mast">
+    <div class="wrap mast-row">
+      <a class="author" href="https://github.com/jintkim12">Jin Tae Kim</a>
+      <span class="mast-field">Forensic custody verifier</span>
+      <a class="code-link" href="https://github.com/jintkim12/forensic-custody-verifier">Source on GitHub ↗</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="bench">
+      <aside class="case-list" aria-labelledby="cases-heading">
+        <div class="library-heading"><h2 id="cases-heading">Package index</h2><span id="case-count"></span></div>
+        <div id="case-options" role="group" aria-label="Choose an evidence package"></div>
+        <p class="index-note">Six presentations of the same synthetic relay log. Each has a separate intake decision.</p>
+      </aside>
+      <article id="case-workspace" tabindex="-1" aria-labelledby="case-title">
+        <header class="paper-head"><div><h1 id="exhibit-id"></h1><span id="artifact-name" class="mono"></span></div>
+          <dl class="register"><div><dt>Record</dt><dd>Custody intake</dd></div><div><dt>As of</dt><dd id="as-of"></dd></div></dl></header>
+        <section class="disposition" aria-label="Intake decision"><div><span id="verdict"></span><h2 id="case-title"></h2></div><p id="case-context"></p></section>
+        <dl class="annotations">
+          <div><dt>Artifact</dt><dd><strong id="payload-status"></strong> <span id="payload-note"></span></dd></div>
+          <div><dt>Custody</dt><dd><strong id="custody-status"></strong> <span id="custody-note"></span></dd></div>
+        </dl>
+        <div class="views" role="group" aria-label="Case evidence views">
+          <button type="button" data-view="timeline" aria-pressed="true">Custody timeline</button>
+          <button type="button" data-view="checks" aria-pressed="false">Verification checks</button>
+          <button type="button" data-view="hashes" aria-pressed="false">File digests</button>
+        </div>
+        <section id="timeline-panel" aria-label="Custody timeline">
+          <div class="timeline-layout"><div><h3>Receipt register</h3><ol id="timeline"></ol></div><div class="receipt" id="receipt" aria-live="polite"></div></div>
+        </section>
+        <section id="checks-panel" aria-label="Verification checks" hidden>
+          <h3>Verification results</h3><dl id="checks" class="checks"></dl>
+        </section>
+        <section id="hashes-panel" aria-label="File digests" hidden>
+          <h3>Artifact comparison</h3><p id="hash-summary"></p><dl class="digest-pair" id="hashes"></dl>
+          <div class="local-test"><label for="local-file">Check a local copy</label>
+            <p>Choose a file up to 16 MiB to compute its SHA-256 in this browser. <a id="artifact-download" download>Download this case’s artifact.</a></p>
+            <input id="local-file" type="file"><p id="local-result" role="status"></p>
+          </div>
+        </section>
+        <details class="anchor"><summary>Inspect the pinned checkpoint</summary><div id="checkpoint"></div></details>
+      </article>
+    </div>
+    <footer><p>Results reproduced by the Node.js verifier from the bundled test evidence.</p>
+      <a href="evidence/report.json">Read the verification JSON ↗</a></footer>
+    <noscript><p>JavaScript is required for the case viewer. <a href="evidence/report.json">Read the verification report.</a></p></noscript>
+  </main>
+</body>
+</html>

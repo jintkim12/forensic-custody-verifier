@@ -1,0 +1,1167 @@
+{
+  "title": "Forensic Custody Verifier",
+  "artifact": {
+    "id": "EV-014",
+    "name": "relay-queue.ndjson",
+    "bytes": 150,
+    "sha256": "7887e1f9fb2eb9d4bec47c95d4938742283d9541c16ba7f889e351df3df2fc68"
+  },
+  "principals": [
+    {
+      "id": "field",
+      "name": "Field collector",
+      "role": "collector"
+    },
+    {
+      "id": "bench",
+      "name": "Forensics analyst",
+      "role": "analyst"
+    },
+    {
+      "id": "vault",
+      "name": "Evidence custodian",
+      "role": "custodian"
+    },
+    {
+      "id": "archive",
+      "name": "Records archivist",
+      "role": "archivist"
+    },
+    {
+      "id": "observer",
+      "name": "Case observer",
+      "role": "observer"
+    },
+    {
+      "id": "notary",
+      "name": "Checkpoint witness",
+      "role": "witness"
+    }
+  ],
+  "cases": [
+    {
+      "id": "reference",
+      "title": "Complete transfer",
+      "context": "Four signed receipts follow the item from collection through archival.",
+      "decision": "ACCEPT",
+      "summary": "Artifact, handoffs and witnessed endpoint all verify.",
+      "expectedDigest": "7887e1f9fb2eb9d4bec47c95d4938742283d9541c16ba7f889e351df3df2fc68",
+      "observedDigest": "7887e1f9fb2eb9d4bec47c95d4938742283d9541c16ba7f889e351df3df2fc68",
+      "observedBytes": 150,
+      "checks": [
+        {
+          "id": "bytes",
+          "label": "Artifact integrity",
+          "ok": true,
+          "detail": "Byte count and SHA-256 match the witnessed acquisition."
+        },
+        {
+          "id": "signatures",
+          "label": "Handoff signatures",
+          "ok": true,
+          "detail": "Passed on all 4 presented receipts."
+        },
+        {
+          "id": "authority",
+          "label": "Custody authority",
+          "ok": true,
+          "detail": "Passed on all 4 presented receipts."
+        },
+        {
+          "id": "continuity",
+          "label": "Receipt chain",
+          "ok": true,
+          "detail": "Passed on all 4 presented receipts."
+        },
+        {
+          "id": "time",
+          "label": "Time order",
+          "ok": true,
+          "detail": "Passed on all 4 presented receipts."
+        },
+        {
+          "id": "checkpoint",
+          "label": "Witness checkpoint",
+          "ok": true,
+          "detail": "Signed checkpoint count and head match the presented log."
+        }
+      ],
+      "timeline": [
+        {
+          "sequence": 1,
+          "at": "2026-11-19T09:12:00Z",
+          "action": "collect",
+          "from": null,
+          "to": "field",
+          "hash": "72f8d552c02c59fddbb16be828e7c04a305712a0ab4e903eb4281ffc3825437d",
+          "checks": [
+            {
+              "id": "signatures",
+              "label": "Handoff signatures",
+              "ok": true,
+              "detail": "Collector signature verified."
+            },
+            {
+              "id": "authority",
+              "label": "Custody authority",
+              "ok": true,
+              "detail": "Holder and role transition permitted."
+            },
+            {
+              "id": "continuity",
+              "label": "Receipt chain",
+              "ok": true,
+              "detail": "Sequence, prior hash and artifact binding agree."
+            },
+            {
+              "id": "time",
+              "label": "Time order",
+              "ok": true,
+              "detail": "UTC event time falls within the recorded chronology."
+            }
+          ]
+        },
+        {
+          "sequence": 2,
+          "at": "2026-11-19T09:36:00Z",
+          "action": "transfer",
+          "from": "field",
+          "to": "bench",
+          "hash": "a8b05fe481c4532dcf65656bb69cfa7045baf17b3c3b94e3cec0f9be5939a67d",
+          "checks": [
+            {
+              "id": "signatures",
+              "label": "Handoff signatures",
+              "ok": true,
+              "detail": "Release and receipt signatures verified."
+            },
+            {
+              "id": "authority",
+              "label": "Custody authority",
+              "ok": true,
+              "detail": "Holder and role transition permitted."
+            },
+            {
+              "id": "continuity",
+              "label": "Receipt chain",
+              "ok": true,
+              "detail": "Sequence, prior hash and artifact binding agree."
+            },
+            {
+              "id": "time",
+              "label": "Time order",
+              "ok": true,
+              "detail": "UTC event time falls within the recorded chronology."
+            }
+          ]
+        },
+        {
+          "sequence": 3,
+          "at": "2026-11-19T10:08:00Z",
+          "action": "transfer",
+          "from": "bench",
+          "to": "vault",
+          "hash": "2c7a1efdde15783722fb8017c6aa1ee30b6231c3f8249aa25d290aec7b358ad6",
+          "checks": [
+            {
+              "id": "signatures",
+              "label": "Handoff signatures",
+              "ok": true,
+              "detail": "Release and receipt signatures verified."
+            },
+            {
+              "id": "authority",
+              "label": "Custody authority",
+              "ok": true,
+              "detail": "Holder and role transition permitted."
+            },
+            {
+              "id": "continuity",
+              "label": "Receipt chain",
+              "ok": true,
+              "detail": "Sequence, prior hash and artifact binding agree."
+            },
+            {
+              "id": "time",
+              "label": "Time order",
+              "ok": true,
+              "detail": "UTC event time falls within the recorded chronology."
+            }
+          ]
+        },
+        {
+          "sequence": 4,
+          "at": "2026-11-19T11:24:00Z",
+          "action": "archive",
+          "from": "vault",
+          "to": "archive",
+          "hash": "878518d06e67c7585850b1e4979bfa2a3a5653a07628365bcee9fca2dcc7e7cf",
+          "checks": [
+            {
+              "id": "signatures",
+              "label": "Handoff signatures",
+              "ok": true,
+              "detail": "Release and receipt signatures verified."
+            },
+            {
+              "id": "authority",
+              "label": "Custody authority",
+              "ok": true,
+              "detail": "Holder and role transition permitted."
+            },
+            {
+              "id": "continuity",
+              "label": "Receipt chain",
+              "ok": true,
+              "detail": "Sequence, prior hash and artifact binding agree."
+            },
+            {
+              "id": "time",
+              "label": "Time order",
+              "ok": true,
+              "detail": "UTC event time falls within the recorded chronology."
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "expectedSequence": 4,
+        "presentedSequence": 4,
+        "expectedHead": "878518d06e67c7585850b1e4979bfa2a3a5653a07628365bcee9fca2dcc7e7cf",
+        "presentedHead": "878518d06e67c7585850b1e4979bfa2a3a5653a07628365bcee9fca2dcc7e7cf",
+        "asOf": "2026-11-19T12:00:00Z"
+      }
+    },
+    {
+      "id": "missing-receipt",
+      "title": "Missing countersignature",
+      "context": "The item and all four entries arrived, but one handoff lacks an acknowledgment.",
+      "decision": "HOLD",
+      "summary": "Hold for review. Handoff signatures: Review receipt 3.",
+      "expectedDigest": "7887e1f9fb2eb9d4bec47c95d4938742283d9541c16ba7f889e351df3df2fc68",
+      "observedDigest": "7887e1f9fb2eb9d4bec47c95d4938742283d9541c16ba7f889e351df3df2fc68",
+      "observedBytes": 150,
+      "checks": [
+        {
+          "id": "bytes",
+          "label": "Artifact integrity",
+          "ok": true,
+          "detail": "Byte count and SHA-256 match the witnessed acquisition."
+        },
+        {
+          "id": "signatures",
+          "label": "Handoff signatures",
+          "ok": false,
+          "detail": "Review receipt 3."
+        },
+        {
+          "id": "authority",
+          "label": "Custody authority",
+          "ok": true,
+          "detail": "Passed on all 4 presented receipts."
+        },
+        {
+          "id": "continuity",
+          "label": "Receipt chain",
+          "ok": true,
+          "detail": "Passed on all 4 presented receipts."
+        },
+        {
+          "id": "time",
+          "label": "Time order",
+          "ok": true,
+          "detail": "Passed on all 4 presented receipts."
+        },
+        {
+          "id": "checkpoint",
+          "label": "Witness checkpoint",
+          "ok": true,
+          "detail": "Signed checkpoint count and head match the presented log."
+        }
+      ],
+      "timeline": [
+        {
+          "sequence": 1,
+          "at": "2026-11-19T09:12:00Z",
+          "action": "collect",
+          "from": null,
+          "to": "field",
+          "hash": "72f8d552c02c59fddbb16be828e7c04a305712a0ab4e903eb4281ffc3825437d",
+          "checks": [
+            {
+              "id": "signatures",
+              "label": "Handoff signatures",
+              "ok": true,
+              "detail": "Collector signature verified."
+            },
+            {
+              "id": "authority",
+              "label": "Custody authority",
+              "ok": true,
+              "detail": "Holder and role transition permitted."
+            },
+            {
+              "id": "continuity",
+              "label": "Receipt chain",
+              "ok": true,
+              "detail": "Sequence, prior hash and artifact binding agree."
+            },
+            {
+              "id": "time",
+              "label": "Time order",
+              "ok": true,
+              "detail": "UTC event time falls within the recorded chronology."
+            }
+          ]
+        },
+        {
+          "sequence": 2,
+          "at": "2026-11-19T09:36:00Z",
+          "action": "transfer",
+          "from": "field",
+          "to": "bench",
+          "hash": "a8b05fe481c4532dcf65656bb69cfa7045baf17b3c3b94e3cec0f9be5939a67d",
+          "checks": [
+            {
+              "id": "signatures",
+              "label": "Handoff signatures",
+              "ok": true,
+              "detail": "Release and receipt signatures verified."
+            },
+            {
+              "id": "authority",
+              "label": "Custody authority",
+              "ok": true,
+              "detail": "Holder and role transition permitted."
+            },
+            {
+              "id": "continuity",
+              "label": "Receipt chain",
+              "ok": true,
+              "detail": "Sequence, prior hash and artifact binding agree."
+            },
+            {
+              "id": "time",
+              "label": "Time order",
+              "ok": true,
+              "detail": "UTC event time falls within the recorded chronology."
+            }
+          ]
+        },
+        {
+          "sequence": 3,
+          "at": "2026-11-19T10:08:00Z",
+          "action": "transfer",
+          "from": "bench",
+          "to": "vault",
+          "hash": "2c7a1efdde15783722fb8017c6aa1ee30b6231c3f8249aa25d290aec7b358ad6",
+          "checks": [
+            {
+              "id": "signatures",
+              "label": "Handoff signatures",
+              "ok": false,
+              "detail": "Recipient signature missing or invalid."
+            },
+            {
+              "id": "authority",
+              "label": "Custody authority",
+              "ok": true,
+              "detail": "Holder and role transition permitted."
+            },
+            {
+              "id": "continuity",
+              "label": "Receipt chain",
+              "ok": true,
+              "detail": "Sequence, prior hash and artifact binding agree."
+            },
+            {
+              "id": "time",
+              "label": "Time order",
+              "ok": true,
+              "detail": "UTC event time falls within the recorded chronology."
+            }
+          ]
+        },
+        {
+          "sequence": 4,
+          "at": "2026-11-19T11:24:00Z",
+          "action": "archive",
+          "from": "vault",
+          "to": "archive",
+          "hash": "878518d06e67c7585850b1e4979bfa2a3a5653a07628365bcee9fca2dcc7e7cf",
+          "checks": [
+            {
+              "id": "signatures",
+              "label": "Handoff signatures",
+              "ok": true,
+              "detail": "Release and receipt signatures verified."
+            },
+            {
+              "id": "authority",
+              "label": "Custody authority",
+              "ok": true,
+              "detail": "Holder and role transition permitted."
+            },
+            {
+              "id": "continuity",
+              "label": "Receipt chain",
+              "ok": true,
+              "detail": "Sequence, prior hash and artifact binding agree."
+            },
+            {
+              "id": "time",
+              "label": "Time order",
+              "ok": true,
+              "detail": "UTC event time falls within the recorded chronology."
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "expectedSequence": 4,
+        "presentedSequence": 4,
+        "expectedHead": "878518d06e67c7585850b1e4979bfa2a3a5653a07628365bcee9fca2dcc7e7cf",
+        "presentedHead": "878518d06e67c7585850b1e4979bfa2a3a5653a07628365bcee9fca2dcc7e7cf",
+        "asOf": "2026-11-19T12:00:00Z"
+      }
+    },
+    {
+      "id": "altered-bytes",
+      "title": "Same size, different bytes",
+      "context": "A single digit changed in the artifact while the custody log remained intact.",
+      "decision": "HOLD",
+      "summary": "Hold for review. Artifact integrity: Presented artifact differs from the witnessed acquisition.",
+      "expectedDigest": "7887e1f9fb2eb9d4bec47c95d4938742283d9541c16ba7f889e351df3df2fc68",
+      "observedDigest": "121d6b049fb2d9c18c191c76d49c290af420e69ff64f6ea0649fb3c3849e8fc2",
+      "observedBytes": 150,
+      "checks": [
+        {
+          "id": "bytes",
+          "label": "Artifact integrity",
+          "ok": false,
+          "detail": "Presented artifact differs from the witnessed acquisition."
+        },
+        {
+          "id": "signatures",
+          "label": "Handoff signatures",
+          "ok": true,
+          "detail": "Passed on all 4 presented receipts."
+        },
+        {
+          "id": "authority",
+          "label": "Custody authority",
+          "ok": true,
+          "detail": "Passed on all 4 presented receipts."
+        },
+        {
+          "id": "continuity",
+          "label": "Receipt chain",
+          "ok": true,
+          "detail": "Passed on all 4 presented receipts."
+        },
+        {
+          "id": "time",
+          "label": "Time order",
+          "ok": true,
+          "detail": "Passed on all 4 presented receipts."
+        },
+        {
+          "id": "checkpoint",
+          "label": "Witness checkpoint",
+          "ok": true,
+          "detail": "Signed checkpoint count and head match the presented log."
+        }
+      ],
+      "timeline": [
+        {
+          "sequence": 1,
+          "at": "2026-11-19T09:12:00Z",
+          "action": "collect",
+          "from": null,
+          "to": "field",
+          "hash": "72f8d552c02c59fddbb16be828e7c04a305712a0ab4e903eb4281ffc3825437d",
+          "checks": [
+            {
+              "id": "signatures",
+              "label": "Handoff signatures",
+              "ok": true,
+              "detail": "Collector signature verified."
+            },
+            {
+              "id": "authority",
+              "label": "Custody authority",
+              "ok": true,
+              "detail": "Holder and role transition permitted."
+            },
+            {
+              "id": "continuity",
+              "label": "Receipt chain",
+              "ok": true,
+              "detail": "Sequence, prior hash and artifact binding agree."
+            },
+            {
+              "id": "time",
+              "label": "Time order",
+              "ok": true,
+              "detail": "UTC event time falls within the recorded chronology."
+            }
+          ]
+        },
+        {
+          "sequence": 2,
+          "at": "2026-11-19T09:36:00Z",
+          "action": "transfer",
+          "from": "field",
+          "to": "bench",
+          "hash": "a8b05fe481c4532dcf65656bb69cfa7045baf17b3c3b94e3cec0f9be5939a67d",
+          "checks": [
+            {
+              "id": "signatures",
+              "label": "Handoff signatures",
+              "ok": true,
+              "detail": "Release and receipt signatures verified."
+            },
+            {
+              "id": "authority",
+              "label": "Custody authority",
+              "ok": true,
+              "detail": "Holder and role transition permitted."
+            },
+            {
+              "id": "continuity",
+              "label": "Receipt chain",
+              "ok": true,
+              "detail": "Sequence, prior hash and artifact binding agree."
+            },
+            {
+              "id": "time",
+              "label": "Time order",
+              "ok": true,
+              "detail": "UTC event time falls within the recorded chronology."
+            }
+          ]
+        },
+        {
+          "sequence": 3,
+          "at": "2026-11-19T10:08:00Z",
+          "action": "transfer",
+          "from": "bench",
+          "to": "vault",
+          "hash": "2c7a1efdde15783722fb8017c6aa1ee30b6231c3f8249aa25d290aec7b358ad6",
+          "checks": [
+            {
+              "id": "signatures",
+              "label": "Handoff signatures",
+              "ok": true,
+              "detail": "Release and receipt signatures verified."
+            },
+            {
+              "id": "authority",
+              "label": "Custody authority",
+              "ok": true,
+              "detail": "Holder and role transition permitted."
+            },
+            {
+              "id": "continuity",
+              "label": "Receipt chain",
+              "ok": true,
+              "detail": "Sequence, prior hash and artifact binding agree."
+            },
+            {
+              "id": "time",
+              "label": "Time order",
+              "ok": true,
+              "detail": "UTC event time falls within the recorded chronology."
+            }
+          ]
+        },
+        {
+          "sequence": 4,
+          "at": "2026-11-19T11:24:00Z",
+          "action": "archive",
+          "from": "vault",
+          "to": "archive",
+          "hash": "878518d06e67c7585850b1e4979bfa2a3a5653a07628365bcee9fca2dcc7e7cf",
+          "checks": [
+            {
+              "id": "signatures",
+              "label": "Handoff signatures",
+              "ok": true,
+              "detail": "Release and receipt signatures verified."
+            },
+            {
+              "id": "authority",
+              "label": "Custody authority",
+              "ok": true,
+              "detail": "Holder and role transition permitted."
+            },
+            {
+              "id": "continuity",
+              "label": "Receipt chain",
+              "ok": true,
+              "detail": "Sequence, prior hash and artifact binding agree."
+            },
+            {
+              "id": "time",
+              "label": "Time order",
+              "ok": true,
+              "detail": "UTC event time falls within the recorded chronology."
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "expectedSequence": 4,
+        "presentedSequence": 4,
+        "expectedHead": "878518d06e67c7585850b1e4979bfa2a3a5653a07628365bcee9fca2dcc7e7cf",
+        "presentedHead": "878518d06e67c7585850b1e4979bfa2a3a5653a07628365bcee9fca2dcc7e7cf",
+        "asOf": "2026-11-19T12:00:00Z"
+      }
+    },
+    {
+      "id": "truncated-log",
+      "title": "Authentic but incomplete",
+      "context": "A bundle ends after the move to the evidence vault. Can the reviewer accept it?",
+      "decision": "HOLD",
+      "summary": "Hold for review. Witness checkpoint: Presented count or final receipt hash differs from the signed checkpoint.",
+      "expectedDigest": "7887e1f9fb2eb9d4bec47c95d4938742283d9541c16ba7f889e351df3df2fc68",
+      "observedDigest": "7887e1f9fb2eb9d4bec47c95d4938742283d9541c16ba7f889e351df3df2fc68",
+      "observedBytes": 150,
+      "checks": [
+        {
+          "id": "bytes",
+          "label": "Artifact integrity",
+          "ok": true,
+          "detail": "Byte count and SHA-256 match the witnessed acquisition."
+        },
+        {
+          "id": "signatures",
+          "label": "Handoff signatures",
+          "ok": true,
+          "detail": "Passed on all 3 presented receipts."
+        },
+        {
+          "id": "authority",
+          "label": "Custody authority",
+          "ok": true,
+          "detail": "Passed on all 3 presented receipts."
+        },
+        {
+          "id": "continuity",
+          "label": "Receipt chain",
+          "ok": true,
+          "detail": "Passed on all 3 presented receipts."
+        },
+        {
+          "id": "time",
+          "label": "Time order",
+          "ok": true,
+          "detail": "Passed on all 3 presented receipts."
+        },
+        {
+          "id": "checkpoint",
+          "label": "Witness checkpoint",
+          "ok": false,
+          "detail": "Presented count or final receipt hash differs from the signed checkpoint."
+        }
+      ],
+      "timeline": [
+        {
+          "sequence": 1,
+          "at": "2026-11-19T09:12:00Z",
+          "action": "collect",
+          "from": null,
+          "to": "field",
+          "hash": "72f8d552c02c59fddbb16be828e7c04a305712a0ab4e903eb4281ffc3825437d",
+          "checks": [
+            {
+              "id": "signatures",
+              "label": "Handoff signatures",
+              "ok": true,
+              "detail": "Collector signature verified."
+            },
+            {
+              "id": "authority",
+              "label": "Custody authority",
+              "ok": true,
+              "detail": "Holder and role transition permitted."
+            },
+            {
+              "id": "continuity",
+              "label": "Receipt chain",
+              "ok": true,
+              "detail": "Sequence, prior hash and artifact binding agree."
+            },
+            {
+              "id": "time",
+              "label": "Time order",
+              "ok": true,
+              "detail": "UTC event time falls within the recorded chronology."
+            }
+          ]
+        },
+        {
+          "sequence": 2,
+          "at": "2026-11-19T09:36:00Z",
+          "action": "transfer",
+          "from": "field",
+          "to": "bench",
+          "hash": "a8b05fe481c4532dcf65656bb69cfa7045baf17b3c3b94e3cec0f9be5939a67d",
+          "checks": [
+            {
+              "id": "signatures",
+              "label": "Handoff signatures",
+              "ok": true,
+              "detail": "Release and receipt signatures verified."
+            },
+            {
+              "id": "authority",
+              "label": "Custody authority",
+              "ok": true,
+              "detail": "Holder and role transition permitted."
+            },
+            {
+              "id": "continuity",
+              "label": "Receipt chain",
+              "ok": true,
+              "detail": "Sequence, prior hash and artifact binding agree."
+            },
+            {
+              "id": "time",
+              "label": "Time order",
+              "ok": true,
+              "detail": "UTC event time falls within the recorded chronology."
+            }
+          ]
+        },
+        {
+          "sequence": 3,
+          "at": "2026-11-19T10:08:00Z",
+          "action": "transfer",
+          "from": "bench",
+          "to": "vault",
+          "hash": "2c7a1efdde15783722fb8017c6aa1ee30b6231c3f8249aa25d290aec7b358ad6",
+          "checks": [
+            {
+              "id": "signatures",
+              "label": "Handoff signatures",
+              "ok": true,
+              "detail": "Release and receipt signatures verified."
+            },
+            {
+              "id": "authority",
+              "label": "Custody authority",
+              "ok": true,
+              "detail": "Holder and role transition permitted."
+            },
+            {
+              "id": "continuity",
+              "label": "Receipt chain",
+              "ok": true,
+              "detail": "Sequence, prior hash and artifact binding agree."
+            },
+            {
+              "id": "time",
+              "label": "Time order",
+              "ok": true,
+              "detail": "UTC event time falls within the recorded chronology."
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "expectedSequence": 4,
+        "presentedSequence": 3,
+        "expectedHead": "878518d06e67c7585850b1e4979bfa2a3a5653a07628365bcee9fca2dcc7e7cf",
+        "presentedHead": "2c7a1efdde15783722fb8017c6aa1ee30b6231c3f8249aa25d290aec7b358ad6",
+        "asOf": "2026-11-19T12:00:00Z"
+      }
+    },
+    {
+      "id": "unauthorized-transfer",
+      "title": "Signed by the wrong role",
+      "context": "A registered observer signs for an archival deposit.",
+      "decision": "HOLD",
+      "summary": "Hold for review. Custody authority: Review receipt 4.",
+      "expectedDigest": "7887e1f9fb2eb9d4bec47c95d4938742283d9541c16ba7f889e351df3df2fc68",
+      "observedDigest": "7887e1f9fb2eb9d4bec47c95d4938742283d9541c16ba7f889e351df3df2fc68",
+      "observedBytes": 150,
+      "checks": [
+        {
+          "id": "bytes",
+          "label": "Artifact integrity",
+          "ok": true,
+          "detail": "Byte count and SHA-256 match the witnessed acquisition."
+        },
+        {
+          "id": "signatures",
+          "label": "Handoff signatures",
+          "ok": true,
+          "detail": "Passed on all 4 presented receipts."
+        },
+        {
+          "id": "authority",
+          "label": "Custody authority",
+          "ok": false,
+          "detail": "Review receipt 4."
+        },
+        {
+          "id": "continuity",
+          "label": "Receipt chain",
+          "ok": true,
+          "detail": "Passed on all 4 presented receipts."
+        },
+        {
+          "id": "time",
+          "label": "Time order",
+          "ok": true,
+          "detail": "Passed on all 4 presented receipts."
+        },
+        {
+          "id": "checkpoint",
+          "label": "Witness checkpoint",
+          "ok": true,
+          "detail": "Signed checkpoint count and head match the presented log."
+        }
+      ],
+      "timeline": [
+        {
+          "sequence": 1,
+          "at": "2026-11-19T09:12:00Z",
+          "action": "collect",
+          "from": null,
+          "to": "field",
+          "hash": "5346dcce73b96a2c3afc7e432f00cc28c82606abd0421082b2dc6d2ef85b5df2",
+          "checks": [
+            {
+              "id": "signatures",
+              "label": "Handoff signatures",
+              "ok": true,
+              "detail": "Collector signature verified."
+            },
+            {
+              "id": "authority",
+              "label": "Custody authority",
+              "ok": true,
+              "detail": "Holder and role transition permitted."
+            },
+            {
+              "id": "continuity",
+              "label": "Receipt chain",
+              "ok": true,
+              "detail": "Sequence, prior hash and artifact binding agree."
+            },
+            {
+              "id": "time",
+              "label": "Time order",
+              "ok": true,
+              "detail": "UTC event time falls within the recorded chronology."
+            }
+          ]
+        },
+        {
+          "sequence": 2,
+          "at": "2026-11-19T09:36:00Z",
+          "action": "transfer",
+          "from": "field",
+          "to": "bench",
+          "hash": "91dc582ad76577d789f6e5b855d9cd2b8de9dc2b2f21162c34a4b8fefc3a93c0",
+          "checks": [
+            {
+              "id": "signatures",
+              "label": "Handoff signatures",
+              "ok": true,
+              "detail": "Release and receipt signatures verified."
+            },
+            {
+              "id": "authority",
+              "label": "Custody authority",
+              "ok": true,
+              "detail": "Holder and role transition permitted."
+            },
+            {
+              "id": "continuity",
+              "label": "Receipt chain",
+              "ok": true,
+              "detail": "Sequence, prior hash and artifact binding agree."
+            },
+            {
+              "id": "time",
+              "label": "Time order",
+              "ok": true,
+              "detail": "UTC event time falls within the recorded chronology."
+            }
+          ]
+        },
+        {
+          "sequence": 3,
+          "at": "2026-11-19T10:08:00Z",
+          "action": "transfer",
+          "from": "bench",
+          "to": "vault",
+          "hash": "fb6a9bd67d9350702e53ff302b8b20b815e424411a3855ad269a23c455ecd73a",
+          "checks": [
+            {
+              "id": "signatures",
+              "label": "Handoff signatures",
+              "ok": true,
+              "detail": "Release and receipt signatures verified."
+            },
+            {
+              "id": "authority",
+              "label": "Custody authority",
+              "ok": true,
+              "detail": "Holder and role transition permitted."
+            },
+            {
+              "id": "continuity",
+              "label": "Receipt chain",
+              "ok": true,
+              "detail": "Sequence, prior hash and artifact binding agree."
+            },
+            {
+              "id": "time",
+              "label": "Time order",
+              "ok": true,
+              "detail": "UTC event time falls within the recorded chronology."
+            }
+          ]
+        },
+        {
+          "sequence": 4,
+          "at": "2026-11-19T11:24:00Z",
+          "action": "archive",
+          "from": "vault",
+          "to": "observer",
+          "hash": "a41ba3b38f4afd965b77bcb1a72aea838cb1137a05def5462a8763529bf2cab9",
+          "checks": [
+            {
+              "id": "signatures",
+              "label": "Handoff signatures",
+              "ok": true,
+              "detail": "Release and receipt signatures verified."
+            },
+            {
+              "id": "authority",
+              "label": "Custody authority",
+              "ok": false,
+              "detail": "Sender must hold the item and both roles must permit this action."
+            },
+            {
+              "id": "continuity",
+              "label": "Receipt chain",
+              "ok": true,
+              "detail": "Sequence, prior hash and artifact binding agree."
+            },
+            {
+              "id": "time",
+              "label": "Time order",
+              "ok": true,
+              "detail": "UTC event time falls within the recorded chronology."
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "expectedSequence": 4,
+        "presentedSequence": 4,
+        "expectedHead": "a41ba3b38f4afd965b77bcb1a72aea838cb1137a05def5462a8763529bf2cab9",
+        "presentedHead": "a41ba3b38f4afd965b77bcb1a72aea838cb1137a05def5462a8763529bf2cab9",
+        "asOf": "2026-11-19T12:00:00Z"
+      }
+    },
+    {
+      "id": "clock-regression",
+      "title": "Clock runs backward",
+      "context": "A later signed handoff has a timestamp earlier than the preceding one.",
+      "decision": "HOLD",
+      "summary": "Hold for review. Time order: Review receipt 3.",
+      "expectedDigest": "7887e1f9fb2eb9d4bec47c95d4938742283d9541c16ba7f889e351df3df2fc68",
+      "observedDigest": "7887e1f9fb2eb9d4bec47c95d4938742283d9541c16ba7f889e351df3df2fc68",
+      "observedBytes": 150,
+      "checks": [
+        {
+          "id": "bytes",
+          "label": "Artifact integrity",
+          "ok": true,
+          "detail": "Byte count and SHA-256 match the witnessed acquisition."
+        },
+        {
+          "id": "signatures",
+          "label": "Handoff signatures",
+          "ok": true,
+          "detail": "Passed on all 4 presented receipts."
+        },
+        {
+          "id": "authority",
+          "label": "Custody authority",
+          "ok": true,
+          "detail": "Passed on all 4 presented receipts."
+        },
+        {
+          "id": "continuity",
+          "label": "Receipt chain",
+          "ok": true,
+          "detail": "Passed on all 4 presented receipts."
+        },
+        {
+          "id": "time",
+          "label": "Time order",
+          "ok": false,
+          "detail": "Review receipt 3."
+        },
+        {
+          "id": "checkpoint",
+          "label": "Witness checkpoint",
+          "ok": true,
+          "detail": "Signed checkpoint count and head match the presented log."
+        }
+      ],
+      "timeline": [
+        {
+          "sequence": 1,
+          "at": "2026-11-19T09:12:00Z",
+          "action": "collect",
+          "from": null,
+          "to": "field",
+          "hash": "e30ef29b1a8f5156f9a61bfa8d462a44ef878b41a1b7d29dcf4a16e6a17ede8b",
+          "checks": [
+            {
+              "id": "signatures",
+              "label": "Handoff signatures",
+              "ok": true,
+              "detail": "Collector signature verified."
+            },
+            {
+              "id": "authority",
+              "label": "Custody authority",
+              "ok": true,
+              "detail": "Holder and role transition permitted."
+            },
+            {
+              "id": "continuity",
+              "label": "Receipt chain",
+              "ok": true,
+              "detail": "Sequence, prior hash and artifact binding agree."
+            },
+            {
+              "id": "time",
+              "label": "Time order",
+              "ok": true,
+              "detail": "UTC event time falls within the recorded chronology."
+            }
+          ]
+        },
+        {
+          "sequence": 2,
+          "at": "2026-11-19T09:36:00Z",
+          "action": "transfer",
+          "from": "field",
+          "to": "bench",
+          "hash": "fe4fd27b71131c3bdd5cc43d260ddaeee982a88939a0e9744b19869efe724889",
+          "checks": [
+            {
+              "id": "signatures",
+              "label": "Handoff signatures",
+              "ok": true,
+              "detail": "Release and receipt signatures verified."
+            },
+            {
+              "id": "authority",
+              "label": "Custody authority",
+              "ok": true,
+              "detail": "Holder and role transition permitted."
+            },
+            {
+              "id": "continuity",
+              "label": "Receipt chain",
+              "ok": true,
+              "detail": "Sequence, prior hash and artifact binding agree."
+            },
+            {
+              "id": "time",
+              "label": "Time order",
+              "ok": true,
+              "detail": "UTC event time falls within the recorded chronology."
+            }
+          ]
+        },
+        {
+          "sequence": 3,
+          "at": "2026-11-19T09:18:00Z",
+          "action": "transfer",
+          "from": "bench",
+          "to": "vault",
+          "hash": "6e7d1c857fef7925d9dbeaf84f7c0da1bc2d3e8b9fec0014bc5296d8e0dce1cc",
+          "checks": [
+            {
+              "id": "signatures",
+              "label": "Handoff signatures",
+              "ok": true,
+              "detail": "Release and receipt signatures verified."
+            },
+            {
+              "id": "authority",
+              "label": "Custody authority",
+              "ok": true,
+              "detail": "Holder and role transition permitted."
+            },
+            {
+              "id": "continuity",
+              "label": "Receipt chain",
+              "ok": true,
+              "detail": "Sequence, prior hash and artifact binding agree."
+            },
+            {
+              "id": "time",
+              "label": "Time order",
+              "ok": false,
+              "detail": "Timestamp is invalid, earlier than its predecessor or later than the checkpoint."
+            }
+          ]
+        },
+        {
+          "sequence": 4,
+          "at": "2026-11-19T11:24:00Z",
+          "action": "archive",
+          "from": "vault",
+          "to": "archive",
+          "hash": "853a7b64cc8a7c14e884c82b0d1fc293e1dd763ae347626937a81c38445f3df1",
+          "checks": [
+            {
+              "id": "signatures",
+              "label": "Handoff signatures",
+              "ok": true,
+              "detail": "Release and receipt signatures verified."
+            },
+            {
+              "id": "authority",
+              "label": "Custody authority",
+              "ok": true,
+              "detail": "Holder and role transition permitted."
+            },
+            {
+              "id": "continuity",
+              "label": "Receipt chain",
+              "ok": true,
+              "detail": "Sequence, prior hash and artifact binding agree."
+            },
+            {
+              "id": "time",
+              "label": "Time order",
+              "ok": true,
+              "detail": "UTC event time falls within the recorded chronology."
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "expectedSequence": 4,
+        "presentedSequence": 4,
+        "expectedHead": "853a7b64cc8a7c14e884c82b0d1fc293e1dd763ae347626937a81c38445f3df1",
+        "presentedHead": "853a7b64cc8a7c14e884c82b0d1fc293e1dd763ae347626937a81c38445f3df1",
+        "asOf": "2026-11-19T12:00:00Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "payload": {
+    "stream": "unauthorized-transfer",
+    "artifact": {
+      "id": "EV-014",
+      "name": "relay-queue.ndjson",
+      "bytes": 150,
+      "sha256": "7887e1f9fb2eb9d4bec47c95d4938742283d9541c16ba7f889e351df3df2fc68"
+    },
+    "sequence": 4,
+    "head": "a41ba3b38f4afd965b77bcb1a72aea838cb1137a05def5462a8763529bf2cab9",
+    "asOf": "2026-11-19T12:00:00Z"
+  },
+  "signature": "4vo6Ud6tXlUDYza++E4uBWzIxMUYD9T1zSXOHfk12pXk4AwLcOcoNRSqsdx9YFiU6qjUwXuyZUlbaXzhXzbIAA=="
+}
